@@ -1,0 +1,40 @@
+COMANDOS DEL PROYECTO absFunction
+=================================
+
+0. Preparación (una vez por terminal)
+-------------------------------------
+cd /Users/marcelouva/Documents/absFunction
+export BESSER_HOME=/Users/marcelouva/Documents/investigacion/BESSER
+source $BESSER_HOME/venv/bin/activate
+
+
+1. Ejecutar la abstracción
+--------------------------
+Forma general (MODELO: .py B-UML o .json del editor web de BESSER):
+
+PYTHONPATH=src/python python -m abstraction MODELO [-f ARCHIVO]
+
+  sin -f       escribe <modelo>.abstraction.json en el directorio actual
+  -f ARCHIVO   escribe en ARCHIVO
+  -f -         muestra el resultado en pantalla
+
+Ejemplos:
+
+PYTHONPATH=src/python python -m abstraction test/python/abstraction/models/genealogyId.json
+PYTHONPATH=src/python python -m abstraction test/python/abstraction/models/library_with_ocl.json -f library.json
+PYTHONPATH=src/python python -m abstraction test/python/abstraction/models/team_player.py -f -
+
+
+2. Correr los tests
+-------------------
+Todos:
+
+python -m pytest test
+
+Un solo archivo, con el detalle de cada test:
+
+python -m pytest test/python/abstraction/test_genealogyId.py -v
+
+Sin pytest:
+
+python -m unittest discover -s test/python/abstraction -v

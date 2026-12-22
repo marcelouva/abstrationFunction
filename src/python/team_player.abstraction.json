@@ -1,0 +1,79 @@
+{
+  "format": "besser-abstraction/2.0",
+  "model": "TeamPlayer",
+  "enumerations": {},
+  "classes": {
+    "Player": {
+      "abstract": false,
+      "extends": [],
+      "attributes": {
+        "birth_date": {
+          "type": "date",
+          "getter": "getBirth_date"
+        },
+        "name": {
+          "type": "str",
+          "getter": "getName"
+        },
+        "shirt_number": {
+          "type": "int",
+          "getter": "getShirt_number"
+        }
+      },
+      "associations": {
+        "starting_team": {
+          "type": "Team",
+          "multiplicity": "0..1",
+          "getter": "getStarting_team",
+          "opposite": "starters",
+          "association": "Team_Starters",
+          "inherited_from": null
+        },
+        "substitute_team": {
+          "type": "Team",
+          "multiplicity": "0..1",
+          "getter": "getSubstitute_team",
+          "opposite": "substitutes",
+          "association": "Team_Substitutes",
+          "inherited_from": null
+        }
+      }
+    },
+    "Team": {
+      "abstract": false,
+      "extends": [],
+      "attributes": {
+        "championships_won": {
+          "type": "int",
+          "getter": "getChampionships_won"
+        },
+        "foundation_date": {
+          "type": "date",
+          "getter": "getFoundation_date"
+        },
+        "name": {
+          "type": "str",
+          "getter": "getName"
+        }
+      },
+      "associations": {
+        "starters": {
+          "type": "Player",
+          "multiplicity": "11",
+          "getter": "getStarters",
+          "opposite": "starting_team",
+          "association": "Team_Starters",
+          "inherited_from": null
+        },
+        "substitutes": {
+          "type": "Player",
+          "multiplicity": "5..8",
+          "getter": "getSubstitutes",
+          "opposite": "substitute_team",
+          "association": "Team_Substitutes",
+          "inherited_from": null
+        }
+      }
+    }
+  }
+}

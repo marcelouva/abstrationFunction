@@ -1,0 +1,652 @@
+{
+  "project": {
+    "id": "d9b31ebb-9af6-4179-a953-61d1de75706c",
+    "type": "Project",
+    "schemaVersion": 3,
+    "name": "GenericModel",
+    "description": "Imported from single-diagram BUML file",
+    "owner": "Unknown",
+    "createdAt": "2026-12-22T01:34:37.260043+00:00",
+    "currentDiagramType": "ClassDiagram",
+    "currentDiagramIndices": {
+      "ClassDiagram": 0,
+      "ObjectDiagram": 0,
+      "AgentDiagram": 0,
+      "StateMachineDiagram": 0,
+      "GUINoCodeDiagram": 0,
+      "QuantumCircuitDiagram": 0,
+      "NNDiagram": 0,
+      "ComponentDiagram": 0,
+      "DeploymentDiagram": 0,
+      "UserDiagram": 0,
+      "KnowledgeGraphDiagram": 0,
+      "BPMN": 0
+    },
+    "diagrams": {
+      "ClassDiagram": [
+        {
+          "id": "2db48034-aeb5-4211-b044-77b66a23cb80",
+          "title": "GenericModel",
+          "model": {
+            "version": "4.0.0",
+            "type": "ClassDiagram",
+            "title": "GenericModel",
+            "size": {
+              "width": 1200,
+              "height": 800
+            },
+            "nodes": [
+              {
+                "id": "10bc5e6e-4a09-4fbe-bb3c-880ff3de2fac",
+                "type": "class",
+                "position": {
+                  "x": -600,
+                  "y": -300
+                },
+                "width": 270,
+                "height": 280,
+                "measured": {
+                  "width": 270,
+                  "height": 280
+                },
+                "data": {
+                  "name": "ClassA",
+                  "stereotype": null,
+                  "attributes": [
+                    {
+                      "id": "1f2ea717-ae34-4e1f-a6e4-be97665b368e",
+                      "name": "name",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isOptional": false,
+                      "isId": false,
+                      "isExternalId": false,
+                      "isDerived": false
+                    },
+                    {
+                      "id": "162834aa-ff12-405f-a34b-0c1d06e07af8",
+                      "name": "count",
+                      "attributeType": "int",
+                      "visibility": "public",
+                      "isOptional": false,
+                      "isId": false,
+                      "isExternalId": false,
+                      "isDerived": false
+                    },
+                    {
+                      "id": "b26cfe28-2e82-4e20-90fc-e82e6308e2b6",
+                      "name": "ratio",
+                      "attributeType": "float",
+                      "visibility": "public",
+                      "isOptional": false,
+                      "isId": false,
+                      "isExternalId": false,
+                      "isDerived": false
+                    },
+                    {
+                      "id": "51aa7ef3-80fa-495d-b88d-57813a9275ac",
+                      "name": "isEnabled",
+                      "attributeType": "bool",
+                      "visibility": "public",
+                      "isOptional": false,
+                      "isId": false,
+                      "isExternalId": false,
+                      "isDerived": false
+                    },
+                    {
+                      "id": "9bb8a951-4ba8-4ec2-9c03-0ff8d7c1c5ae",
+                      "name": "createdAt",
+                      "attributeType": "date",
+                      "visibility": "public",
+                      "isOptional": false,
+                      "isId": false,
+                      "isExternalId": false,
+                      "isDerived": false
+                    },
+                    {
+                      "id": "47db60f1-4759-4cf8-bbee-391ccc4016c6",
+                      "name": "status",
+                      "attributeType": "Status",
+                      "visibility": "public",
+                      "isOptional": false,
+                      "isId": false,
+                      "isExternalId": false,
+                      "isDerived": false
+                    }
+                  ],
+                  "methods": [
+                    {
+                      "id": "833cf979-505a-4da5-a6d7-2b28ede9bd49",
+                      "name": "describe",
+                      "visibility": "public",
+                      "attributeType": "str",
+                      "returnType": "str",
+                      "parameters": [],
+                      "implementationType": "none"
+                    },
+                    {
+                      "id": "d6e5831d-8b5a-4643-957b-fd79e5bf7a92",
+                      "name": "increment",
+                      "visibility": "public",
+                      "attributeType": "any",
+                      "returnType": "any",
+                      "parameters": [
+                        {
+                          "id": "cab65853-155a-41bb-a978-82c9f9c55d6e",
+                          "name": "step",
+                          "parameterType": "int"
+                        }
+                      ],
+                      "implementationType": "none"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "10f8022e-805d-4309-a00e-a951a029a48a",
+                "type": "class",
+                "position": {
+                  "x": -190,
+                  "y": -300
+                },
+                "width": 190,
+                "height": 140,
+                "measured": {
+                  "width": 190,
+                  "height": 140
+                },
+                "data": {
+                  "name": "ClassB",
+                  "stereotype": "Abstract",
+                  "attributes": [
+                    {
+                      "id": "db918e02-4f03-4e65-89ea-ea33162cbdf9",
+                      "name": "code",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isOptional": false,
+                      "isId": false,
+                      "isExternalId": false,
+                      "isDerived": false
+                    },
+                    {
+                      "id": "2c7dee62-369c-44a2-82db-36cc4bc1a00a",
+                      "name": "weight",
+                      "attributeType": "float",
+                      "visibility": "public",
+                      "isOptional": false,
+                      "isId": false,
+                      "isExternalId": false,
+                      "isDerived": false
+                    }
+                  ],
+                  "methods": [
+                    {
+                      "id": "9b423da4-8863-4fa9-8fc7-8fa3a77b58c0",
+                      "name": "compute",
+                      "visibility": "public",
+                      "attributeType": "float",
+                      "returnType": "float",
+                      "parameters": [],
+                      "implementationType": "none"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "936d4bda-e9e6-4362-a7ec-a152983e0c60",
+                "type": "class",
+                "position": {
+                  "x": 140,
+                  "y": -300
+                },
+                "width": 280,
+                "height": 160,
+                "measured": {
+                  "width": 280,
+                  "height": 160
+                },
+                "data": {
+                  "name": "ClassC",
+                  "stereotype": null,
+                  "attributes": [
+                    {
+                      "id": "e3bc3b32-eaa9-48b6-a9ea-7d80b544b3d5",
+                      "name": "dueTime",
+                      "attributeType": "time",
+                      "visibility": "public",
+                      "isOptional": false,
+                      "isId": false,
+                      "isExternalId": false,
+                      "isDerived": false
+                    },
+                    {
+                      "id": "507bd436-20ab-4cac-915b-d57911a63b84",
+                      "name": "lastUpdate",
+                      "attributeType": "datetime",
+                      "visibility": "public",
+                      "isOptional": false,
+                      "isId": false,
+                      "isExternalId": false,
+                      "isDerived": false
+                    }
+                  ],
+                  "methods": [
+                    {
+                      "id": "2c151602-b479-4cd5-93a9-3ddbab233d6b",
+                      "name": "rename",
+                      "visibility": "public",
+                      "attributeType": "bool",
+                      "returnType": "bool",
+                      "parameters": [
+                        {
+                          "id": "6ee990af-939b-4b5d-bf25-1a25c4160a92",
+                          "name": "newName",
+                          "parameterType": "str"
+                        }
+                      ],
+                      "implementationType": "none"
+                    },
+                    {
+                      "id": "dc041331-3e5b-4668-ac2b-c08932c35518",
+                      "name": "reset",
+                      "visibility": "public",
+                      "attributeType": "any",
+                      "returnType": "any",
+                      "parameters": [],
+                      "implementationType": "none"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "0354c663-ac7c-4012-8ff4-a27f0cb3e4ce",
+                "type": "class",
+                "position": {
+                  "x": -600,
+                  "y": 80
+                },
+                "width": 160,
+                "height": 140,
+                "measured": {
+                  "width": 160,
+                  "height": 140
+                },
+                "data": {
+                  "name": "Status",
+                  "stereotype": "Enumeration",
+                  "attributes": [
+                    {
+                      "id": "0240b785-35c2-4c09-90f3-42154a66e69d",
+                      "name": "ACTIVE",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "c6ee71bd-1e42-4a59-9738-156e1ec46da2",
+                      "name": "ARCHIVED",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "7e378603-8497-421b-9f16-5061ceebad0f",
+                      "name": "INACTIVE",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "7cd91343-0158-4411-8d0f-f15aae5fc5c5",
+                "source": "10bc5e6e-4a09-4fbe-bb3c-880ff3de2fac",
+                "target": "10bc5e6e-4a09-4fbe-bb3c-880ff3de2fac",
+                "type": "ClassBidirectional",
+                "sourceHandle": "right",
+                "targetHandle": "left",
+                "data": {
+                  "name": "A_Children",
+                  "sourceRole": "children",
+                  "sourceMultiplicity": "0..*",
+                  "sourceNavigable": true,
+                  "targetRole": "parent",
+                  "targetMultiplicity": "0..1",
+                  "targetNavigable": false,
+                  "points": []
+                }
+              },
+              {
+                "id": "c64db7d0-4f1c-4e90-bcf4-ad08c1b9c12d",
+                "source": "10f8022e-805d-4309-a00e-a951a029a48a",
+                "target": "10bc5e6e-4a09-4fbe-bb3c-880ff3de2fac",
+                "type": "ClassBidirectional",
+                "sourceHandle": "right",
+                "targetHandle": "left",
+                "data": {
+                  "name": "A_Items",
+                  "sourceRole": "items",
+                  "sourceMultiplicity": "2..3",
+                  "sourceNavigable": true,
+                  "targetRole": "owner",
+                  "targetMultiplicity": "1",
+                  "targetNavigable": true,
+                  "points": []
+                }
+              },
+              {
+                "id": "e77214de-43e4-4774-84b7-e4d0413b529f",
+                "source": "10bc5e6e-4a09-4fbe-bb3c-880ff3de2fac",
+                "target": "10bc5e6e-4a09-4fbe-bb3c-880ff3de2fac",
+                "type": "ClassBidirectional",
+                "sourceHandle": "right",
+                "targetHandle": "left",
+                "data": {
+                  "name": "A_Next",
+                  "sourceRole": "next",
+                  "sourceMultiplicity": "0..1",
+                  "sourceNavigable": true,
+                  "targetRole": "previous",
+                  "targetMultiplicity": "0..*",
+                  "targetNavigable": false,
+                  "points": []
+                }
+              },
+              {
+                "id": "c2ca2576-f0de-42da-a7ef-5ef54f8b0a27",
+                "source": "936d4bda-e9e6-4362-a7ec-a152983e0c60",
+                "target": "10f8022e-805d-4309-a00e-a951a029a48a",
+                "type": "ClassBidirectional",
+                "sourceHandle": "right",
+                "targetHandle": "left",
+                "data": {
+                  "name": "B_Targets",
+                  "sourceRole": "targets",
+                  "sourceMultiplicity": "0..*",
+                  "sourceNavigable": true,
+                  "targetRole": "sources",
+                  "targetMultiplicity": "1..*",
+                  "targetNavigable": true,
+                  "points": []
+                }
+              },
+              {
+                "id": "9009a442-b9e7-401f-98f3-f8cf19bb9191",
+                "source": "10bc5e6e-4a09-4fbe-bb3c-880ff3de2fac",
+                "target": "936d4bda-e9e6-4362-a7ec-a152983e0c60",
+                "type": "ClassBidirectional",
+                "sourceHandle": "right",
+                "targetHandle": "left",
+                "data": {
+                  "name": "C_Manager",
+                  "sourceRole": "manager",
+                  "sourceMultiplicity": "0..1",
+                  "sourceNavigable": true,
+                  "targetRole": "managed",
+                  "targetMultiplicity": "0..*",
+                  "targetNavigable": false,
+                  "points": []
+                }
+              },
+              {
+                "id": "72e9db64-0d30-4286-ab57-cd3256577277",
+                "source": "936d4bda-e9e6-4362-a7ec-a152983e0c60",
+                "target": "10f8022e-805d-4309-a00e-a951a029a48a",
+                "type": "ClassInheritance",
+                "sourceHandle": "right",
+                "targetHandle": "left",
+                "data": {
+                  "points": []
+                }
+              }
+            ],
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-22T01:34:37.259886+00:00"
+        }
+      ],
+      "ObjectDiagram": [
+        {
+          "id": "28275985-50aa-44f6-9467-764ef7381fde",
+          "title": "Object Diagram",
+          "model": {
+            "version": "4.0.0",
+            "type": "ObjectDiagram",
+            "size": {
+              "width": 1400,
+              "height": 740
+            },
+            "nodes": [],
+            "edges": [],
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260009+00:00"
+        }
+      ],
+      "AgentDiagram": [
+        {
+          "id": "a88ce462-5472-4d07-9a7c-afdaeeec46b5",
+          "title": "Agent Diagram",
+          "model": {
+            "version": "4.0.0",
+            "type": "AgentDiagram",
+            "size": {
+              "width": 1400,
+              "height": 740
+            },
+            "nodes": [],
+            "edges": [],
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260014+00:00"
+        }
+      ],
+      "StateMachineDiagram": [
+        {
+          "id": "87506671-5980-44f1-a99d-6963893d8f16",
+          "title": "State Machine Diagram",
+          "model": {
+            "version": "4.0.0",
+            "type": "StateMachineDiagram",
+            "size": {
+              "width": 1400,
+              "height": 740
+            },
+            "nodes": [],
+            "edges": [],
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260017+00:00"
+        }
+      ],
+      "GUINoCodeDiagram": [
+        {
+          "id": "b2255011-f44f-4254-8c18-b33b84ada8f3",
+          "title": "GUI Diagram",
+          "model": {
+            "version": "0.21.13",
+            "type": "GUINoCodeDiagram",
+            "size": {
+              "width": 1400,
+              "height": 740
+            },
+            "pages": [],
+            "styles": [],
+            "assets": [],
+            "symbols": []
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260020+00:00"
+        }
+      ],
+      "QuantumCircuitDiagram": [
+        {
+          "id": "20574d8b-fe9c-4698-a1cb-a985ec2e6b5b",
+          "title": "Quantum Circuit Diagram",
+          "model": {
+            "version": "4.0.0",
+            "type": "QuantumCircuitDiagram",
+            "size": {
+              "width": 1400,
+              "height": 740
+            },
+            "nodes": [],
+            "edges": [],
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260023+00:00"
+        }
+      ],
+      "NNDiagram": [
+        {
+          "id": "65374298-b572-49b0-84bb-9d54f4ca28ef",
+          "title": "NN Diagram",
+          "model": {
+            "version": "4.0.0",
+            "type": "NNDiagram",
+            "size": {
+              "width": 1400,
+              "height": 740
+            },
+            "nodes": [],
+            "edges": [],
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260026+00:00"
+        }
+      ],
+      "ComponentDiagram": [
+        {
+          "id": "02f33d53-b68f-4df9-afc6-904bfef3148f",
+          "title": "Component Diagram",
+          "model": {
+            "version": "4.0.0",
+            "type": "ComponentDiagram",
+            "size": {
+              "width": 1400,
+              "height": 740
+            },
+            "nodes": [],
+            "edges": [],
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260031+00:00"
+        }
+      ],
+      "DeploymentDiagram": [
+        {
+          "id": "ed024e70-bd65-4283-86be-4cfb9e0ff019",
+          "title": "Deployment Diagram",
+          "model": {
+            "version": "4.0.0",
+            "type": "DeploymentDiagram",
+            "size": {
+              "width": 1400,
+              "height": 740
+            },
+            "nodes": [],
+            "edges": [],
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260034+00:00"
+        }
+      ],
+      "UserDiagram": [
+        {
+          "id": "94752d44-e33e-47c8-a288-cd56d0e86a6d",
+          "title": "User Diagram",
+          "model": {
+            "version": "4.0.0",
+            "type": "UserDiagram",
+            "size": {
+              "width": 1400,
+              "height": 740
+            },
+            "nodes": [],
+            "edges": [],
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260036+00:00"
+        }
+      ],
+      "KnowledgeGraphDiagram": [
+        {
+          "id": "bfbbedaf-0ed8-4076-9f02-733b129a433d",
+          "title": "Knowledge Graph Diagram",
+          "model": {
+            "version": "1.0.0",
+            "type": "KnowledgeGraphDiagram",
+            "nodes": [],
+            "edges": []
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260039+00:00"
+        }
+      ],
+      "BPMN": [
+        {
+          "id": "5eba28a1-8f19-47c2-9594-2ce582f328f2",
+          "title": "BPMN Diagram",
+          "model": {
+            "version": "4.0.0",
+            "type": "BPMNDiagram",
+            "size": {
+              "width": 1400,
+              "height": 740
+            },
+            "nodes": [],
+            "edges": [],
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-22T01:34:37.260028+00:00"
+        }
+      ]
+    },
+    "settings": {
+      "defaultDiagramType": "ClassDiagram",
+      "autoSave": true,
+      "collaborationEnabled": false
+    }
+  },
+  "exportedAt": "2026-12-22T01:34:37.260046+00:00"
+}
