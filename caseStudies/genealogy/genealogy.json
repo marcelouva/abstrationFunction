@@ -1,0 +1,1392 @@
+{ "project": {
+    "id": "project_1796399667844_xt6cgc3px",
+    "type": "Project",
+    "schemaVersion": 6,
+    "name": "Imported_Project",
+    "description": "Imported from single-diagram BUML file",
+    "owner": "Unknown",
+    "createdAt": "2026-12-04T15:54:27.844Z",
+    "currentDiagramType": "ClassDiagram",
+    "currentDiagramIndices": {
+      "ClassDiagram": 0,
+      "ObjectDiagram": 0,
+      "StateMachineDiagram": 0,
+      "AgentDiagram": 0,
+      "ComponentDiagram": 0,
+      "DeploymentDiagram": 0,
+      "NNDiagram": 0,
+      "UserDiagram": 0,
+      "GUINoCodeDiagram": 0,
+      "QuantumCircuitDiagram": 0,
+      "BPMN": 0,
+      "KnowledgeGraphDiagram": 0
+    },
+    "diagrams": {
+      "ClassDiagram": [
+        {
+          "id": "0586387b-d011-4d45-9e74-1a182fd3259c",
+          "title": "Class Diagram",
+          "model": {
+            "version": "3.0.0",
+            "type": "ClassDiagram",
+            "size": {
+              "width": 1360,
+              "height": 2040
+            },
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "elements": {
+              "f49b5a1f-98f2-4a65-95b4-746a451cbcb6": {
+                "id": "f49b5a1f-98f2-4a65-95b4-746a451cbcb6",
+                "name": "Adam",
+                "type": "Class",
+                "owner": null,
+                "bounds": {
+                  "x": -560,
+                  "y": -450,
+                  "width": 160,
+                  "height": 40
+                },
+                "attributes": [],
+                "methods": []
+              },
+              "2cfaa984-87be-47e8-8af5-e4f0f73fafe0": {
+                "id": "2cfaa984-87be-47e8-8af5-e4f0f73fafe0",
+                "name": "Eve",
+                "type": "Class",
+                "owner": null,
+                "bounds": {
+                  "x": 300,
+                  "y": -380,
+                  "width": 160,
+                  "height": 40
+                },
+                "attributes": [],
+                "methods": []
+              },
+              "bb43c880-80fd-447b-bb63-d4a8d5917416": {
+                "id": "bb43c880-80fd-447b-bb63-d4a8d5917416",
+                "name": "Man",
+                "type": "Class",
+                "owner": null,
+                "bounds": {
+                  "x": -130,
+                  "y": -310,
+                  "width": 160,
+                  "height": 40
+                },
+                "attributes": [],
+                "methods": []
+              },
+              "edf4e4ad-cfc6-45b9-a958-5cc3103905bc": {
+                "id": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                "name": "Person",
+                "type": "AbstractClass",
+                "owner": null,
+                "bounds": {
+                  "x": -660,
+                  "y": -600,
+                  "width": 160,
+                  "height": 50
+                },
+                "attributes": [],
+                "methods": []
+              },
+              "33539c08-2bae-4718-8251-39955649e005": {
+                "id": "33539c08-2bae-4718-8251-39955649e005",
+                "name": "Woman",
+                "type": "Class",
+                "owner": null,
+                "bounds": {
+                  "x": -300,
+                  "y": -100,
+                  "width": 160,
+                  "height": 40
+                },
+                "attributes": [],
+                "methods": []
+              },
+              "dffca3e9-dbf8-4102-a972-d04fd8f5983e": {
+                "id": "dffca3e9-dbf8-4102-a972-d04fd8f5983e",
+                "name": "adam_has_no_parents",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": 0,
+                  "y": -100,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Adam inv adam_has_no_parents: self.parents->isEmpty()"
+              },
+              "947b88b0-eb53-4a1c-badb-710c5dbd302a": {
+                "id": "947b88b0-eb53-4a1c-badb-710c5dbd302a",
+                "name": "adam_married_to_eve",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": -600,
+                  "y": 100,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Adam inv adam_married_to_eve: self.spouse.oclIsTypeOf(Eve) and self.spouse->size() = 1"
+              },
+              "86a49b56-2d45-4189-914c-8da36f38de12": {
+                "id": "86a49b56-2d45-4189-914c-8da36f38de12",
+                "name": "eve_has_no_parents",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": -300,
+                  "y": 100,
+                  "width": 220,
+                  "height": 150
+                },
+                "description": "",
+                "constraint": "context Eve inv eve_has_no_parents: self.parents->isEmpty()"
+              },
+              "afce7eb6-acec-4e33-863c-294b52f6731b": {
+                "id": "afce7eb6-acec-4e33-863c-294b52f6731b",
+                "name": "eve_married_to_adam",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": 0,
+                  "y": 100,
+                  "width": 350,
+                  "height": 180
+                },
+                "description": "",
+                "constraint": "context Eve inv eve_married_to_adam: self.spouse.oclIsTypeOf(Adam) and self.spouse->size() = 1"
+              },
+              "69bb2c51-f5b3-4bea-95d7-a67f025d4c85": {
+                "id": "69bb2c51-f5b3-4bea-95d7-a67f025d4c85",
+                "name": "man_married_to_a_woman",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": -600,
+                  "y": 300,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Man inv man_married_to_a_woman: self.spouse.oclIsKindOf(Woman)"
+              },
+              "8d1c4c19-d350-4b98-a5e9-36857d40e65d": {
+                "id": "8d1c4c19-d350-4b98-a5e9-36857d40e65d",
+                "name": "marriage_is_symmetric",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": -300,
+                  "y": 300,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Person inv marriage_is_symmetric: (self.spouse <> null) implies (self = self.spouse.spouse)"
+              },
+              "be84fbcf-c06e-4d1c-8af9-3c89df6ae12b": {
+                "id": "be84fbcf-c06e-4d1c-8af9-3c89df6ae12b",
+                "name": "not_married_to_a_parent",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": 0,
+                  "y": 300,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Person inv not_married_to_a_parent: self.parents->intersection(self.spouse)->isEmpty()"
+              },
+              "b488cbff-0d72-45bf-9abe-6ad46290db28": {
+                "id": "b488cbff-0d72-45bf-9abe-6ad46290db28",
+                "name": "not_own_ancestor",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": -600,
+                  "y": 500,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Person inv not_own_ancestor: self.parents->closure(parents)->excludes(self)"
+              },
+              "add67ac5-f9a4-4e2e-b361-68cc7002ee1f": {
+                "id": "add67ac5-f9a4-4e2e-b361-68cc7002ee1f",
+                "name": "one_adam",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": -300,
+                  "y": 500,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Adam inv one_adam: Adam::allInstances()->size() = 1"
+              },
+              "1498f334-ce77-49b5-96b3-6099563a32c6": {
+                "id": "1498f334-ce77-49b5-96b3-6099563a32c6",
+                "name": "one_eve",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": 0,
+                  "y": 500,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Eve inv one_eve: Eve::allInstances()->size() = 1"
+              },
+              "0bb9ecc9-342e-463f-ac89-a5d7c57d5239": {
+                "id": "0bb9ecc9-342e-463f-ac89-a5d7c57d5239",
+                "name": "spouses_share_no_parent",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": -600,
+                  "y": 700,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Person inv spouses_share_no_parent: self.spouse.parents->intersection(self.parents)->isEmpty()"
+              },
+              "ef62b31f-cada-4601-b99c-3801648a978e": {
+                "id": "ef62b31f-cada-4601-b99c-3801648a978e",
+                "name": "two_parents_are_a_woman_and_a_man",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": -300,
+                  "y": 700,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Person inv two_parents_are_a_woman_and_a_man: self.parents->size() = 2 implies self.parents->exists(p, q: Person | p.oclIsKindOf(Woman) and q.oclIsKindOf(Man))"
+              },
+              "74f4e235-674b-41fe-b47a-f10a1430997b": {
+                "id": "74f4e235-674b-41fe-b47a-f10a1430997b",
+                "name": "two_parents_except_adam_and_eve",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": 0,
+                  "y": 700,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Person inv two_parents_except_adam_and_eve: not (self.oclIsTypeOf(Adam) or self.oclIsTypeOf(Eve)) implies (self.parents->size() = 2)"
+              },
+              "7309e235-84be-456f-a1be-f90cbcecd9a7": {
+                "id": "7309e235-84be-456f-a1be-f90cbcecd9a7",
+                "name": "woman_married_to_a_man",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": {
+                  "x": -600,
+                  "y": 900,
+                  "width": 160,
+                  "height": 100
+                },
+                "description": "",
+                "constraint": "context Woman inv woman_married_to_a_man: self.spouse.oclIsKindOf(Man)"
+              }
+            },
+            "relationships": {
+              "352a2a73-93f6-491e-9cbd-591b65633e8e": {
+                "id": "352a2a73-93f6-491e-9cbd-591b65633e8e",
+                "name": "is_child_of",
+                "type": "ClassBidirectional",
+                "owner": null,
+                "bounds": {
+                  "x": -641.0227241516113,
+                  "y": -640,
+                  "width": 181.02272415161133,
+                  "height": 149.18181800842285
+                },
+                "path": [
+                  {
+                    "x": 61.02272415161133,
+                    "y": 40
+                  },
+                  {
+                    "x": 61.02272415161133,
+                    "y": 0
+                  },
+                  {
+                    "x": 181.02272415161133,
+                    "y": 0
+                  },
+                  {
+                    "x": 181.02272415161133,
+                    "y": 130
+                  },
+                  {
+                    "x": 61.02272415161133,
+                    "y": 130
+                  },
+                  {
+                    "x": 61.02272415161133,
+                    "y": 90
+                  }
+                ],
+                "source": {
+                  "direction": "Up",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "0..*",
+                  "role": "children",
+                  "navigable": false,
+                  "bounds": {
+                    "x": -520,
+                    "y": -100,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Down",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "0..*",
+                  "role": "parents",
+                  "navigable": true,
+                  "bounds": {
+                    "x": -520,
+                    "y": -50,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              },
+              "61a116b5-d0d6-4258-a475-e6efff97e95f": {
+                "id": "61a116b5-d0d6-4258-a475-e6efff97e95f",
+                "name": "is_coupled_with",
+                "type": "ClassBidirectional",
+                "owner": null,
+                "bounds": {
+                  "x": -658.9114379882812,
+                  "y": -640,
+                  "width": 198.91143798828125,
+                  "height": 149.18181800842285
+                },
+                "path": [
+                  {
+                    "x": 78.91143798828125,
+                    "y": 40
+                  },
+                  {
+                    "x": 78.91143798828125,
+                    "y": 0
+                  },
+                  {
+                    "x": 198.91143798828125,
+                    "y": 0
+                  },
+                  {
+                    "x": 198.91143798828125,
+                    "y": 130
+                  },
+                  {
+                    "x": 78.91143798828125,
+                    "y": 130
+                  },
+                  {
+                    "x": 78.91143798828125,
+                    "y": 90
+                  }
+                ],
+                "source": {
+                  "direction": "Up",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "0..1",
+                  "role": "spouse_of",
+                  "navigable": false,
+                  "bounds": {
+                    "x": -520,
+                    "y": -100,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Down",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "0..1",
+                  "role": "spouse",
+                  "navigable": true,
+                  "bounds": {
+                    "x": -520,
+                    "y": -50,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              },
+              "ef0a3a8b-cb49-4b29-992c-b95461e5546e": {
+                "id": "ef0a3a8b-cb49-4b29-992c-b95461e5546e",
+                "name": "",
+                "type": "ClassInheritance",
+                "owner": null,
+                "bounds": {
+                  "x": -485,
+                  "y": -490,
+                  "width": 440,
+                  "height": 180
+                },
+                "path": [
+                  {
+                    "x": 5,
+                    "y": 40
+                  },
+                  {
+                    "x": 5,
+                    "y": 0
+                  },
+                  {
+                    "x": 435,
+                    "y": 0
+                  },
+                  {
+                    "x": 435,
+                    "y": 180
+                  }
+                ],
+                "source": {
+                  "direction": "Up",
+                  "element": "f49b5a1f-98f2-4a65-95b4-746a451cbcb6",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Up",
+                  "element": "bb43c880-80fd-447b-bb63-d4a8d5917416",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              },
+              "cc867ae1-75ed-4258-b60c-bbb06aff4dfe": {
+                "id": "cc867ae1-75ed-4258-b60c-bbb06aff4dfe",
+                "name": "",
+                "type": "ClassInheritance",
+                "owner": null,
+                "bounds": {
+                  "x": -225,
+                  "y": -420,
+                  "width": 610,
+                  "height": 320
+                },
+                "path": [
+                  {
+                    "x": 605,
+                    "y": 40
+                  },
+                  {
+                    "x": 605,
+                    "y": 0
+                  },
+                  {
+                    "x": 5,
+                    "y": 0
+                  },
+                  {
+                    "x": 5,
+                    "y": 320
+                  }
+                ],
+                "source": {
+                  "direction": "Up",
+                  "element": "2cfaa984-87be-47e8-8af5-e4f0f73fafe0",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Up",
+                  "element": "33539c08-2bae-4718-8251-39955649e005",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              },
+              "e88eeb0f-bb2b-4fbd-a363-2cc6196a51e7": {
+                "id": "e88eeb0f-bb2b-4fbd-a363-2cc6196a51e7",
+                "name": "",
+                "type": "ClassInheritance",
+                "owner": null,
+                "bounds": {
+                  "x": -585,
+                  "y": -640,
+                  "width": 540,
+                  "height": 330
+                },
+                "path": [
+                  {
+                    "x": 535,
+                    "y": 330
+                  },
+                  {
+                    "x": 535,
+                    "y": 0
+                  },
+                  {
+                    "x": 5,
+                    "y": 0
+                  },
+                  {
+                    "x": 5,
+                    "y": 40
+                  }
+                ],
+                "source": {
+                  "direction": "Up",
+                  "element": "bb43c880-80fd-447b-bb63-d4a8d5917416",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Up",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              },
+              "54eef48a-3cd6-47dc-88c8-083284bc7532": {
+                "id": "54eef48a-3cd6-47dc-88c8-083284bc7532",
+                "name": "",
+                "type": "ClassInheritance",
+                "owner": null,
+                "bounds": {
+                  "x": -585,
+                  "y": -640,
+                  "width": 370,
+                  "height": 540
+                },
+                "path": [
+                  {
+                    "x": 365,
+                    "y": 540
+                  },
+                  {
+                    "x": 365,
+                    "y": 0
+                  },
+                  {
+                    "x": 5,
+                    "y": 0
+                  },
+                  {
+                    "x": 5,
+                    "y": 40
+                  }
+                ],
+                "source": {
+                  "direction": "Up",
+                  "element": "33539c08-2bae-4718-8251-39955649e005",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Up",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              },
+              "ab5aefe0-9092-4d3d-b0a2-58abc5b32791": {
+                "id": "ab5aefe0-9092-4d3d-b0a2-58abc5b32791",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -400,
+                  "y": -440,
+                  "width": 400,
+                  "height": 411
+                },
+                "path": [
+                  {
+                    "x": 400,
+                    "y": 390
+                  },
+                  {
+                    "x": 200,
+                    "y": 390
+                  },
+                  {
+                    "x": 200,
+                    "y": 10
+                  },
+                  {
+                    "x": 0,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "dffca3e9-dbf8-4102-a972-d04fd8f5983e",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "f49b5a1f-98f2-4a65-95b4-746a451cbcb6",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "5fdaef4e-a8b2-4ee0-8640-bda7108ee623": {
+                "id": "5fdaef4e-a8b2-4ee0-8640-bda7108ee623",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -640,
+                  "y": -440,
+                  "width": 280,
+                  "height": 611
+                },
+                "path": [
+                  {
+                    "x": 40,
+                    "y": 590
+                  },
+                  {
+                    "x": 0,
+                    "y": 590
+                  },
+                  {
+                    "x": 0,
+                    "y": 500
+                  },
+                  {
+                    "x": 280,
+                    "y": 500
+                  },
+                  {
+                    "x": 280,
+                    "y": 10
+                  },
+                  {
+                    "x": 240,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "947b88b0-eb53-4a1c-badb-710c5dbd302a",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "f49b5a1f-98f2-4a65-95b4-746a451cbcb6",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "3663ffd5-293d-4d0e-8f03-489e3540eb20": {
+                "id": "3663ffd5-293d-4d0e-8f03-489e3540eb20",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -340,
+                  "y": -370,
+                  "width": 840,
+                  "height": 566
+                },
+                "path": [
+                  {
+                    "x": 40,
+                    "y": 545
+                  },
+                  {
+                    "x": 0,
+                    "y": 545
+                  },
+                  {
+                    "x": 0,
+                    "y": 430
+                  },
+                  {
+                    "x": 840,
+                    "y": 430
+                  },
+                  {
+                    "x": 840,
+                    "y": 10
+                  },
+                  {
+                    "x": 800,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "86a49b56-2d45-4189-914c-8da36f38de12",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "2cfaa984-87be-47e8-8af5-e4f0f73fafe0",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "7f12d253-8cc9-4815-80d2-d330e4c7372b": {
+                "id": "7f12d253-8cc9-4815-80d2-d330e4c7372b",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -40,
+                  "y": -370,
+                  "width": 540,
+                  "height": 581
+                },
+                "path": [
+                  {
+                    "x": 40,
+                    "y": 560
+                  },
+                  {
+                    "x": 0,
+                    "y": 560
+                  },
+                  {
+                    "x": 0,
+                    "y": 430
+                  },
+                  {
+                    "x": 540,
+                    "y": 430
+                  },
+                  {
+                    "x": 540,
+                    "y": 10
+                  },
+                  {
+                    "x": 500,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "afce7eb6-acec-4e33-863c-294b52f6731b",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "2cfaa984-87be-47e8-8af5-e4f0f73fafe0",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "6b354351-6977-421b-9cf1-062dd928e1a7": {
+                "id": "6b354351-6977-421b-9cf1-062dd928e1a7",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -640,
+                  "y": -300,
+                  "width": 710,
+                  "height": 671
+                },
+                "path": [
+                  {
+                    "x": 40,
+                    "y": 650
+                  },
+                  {
+                    "x": 0,
+                    "y": 650
+                  },
+                  {
+                    "x": 0,
+                    "y": 560
+                  },
+                  {
+                    "x": 710,
+                    "y": 560
+                  },
+                  {
+                    "x": 710,
+                    "y": 10
+                  },
+                  {
+                    "x": 670,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "69bb2c51-f5b3-4bea-95d7-a67f025d4c85",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "bb43c880-80fd-447b-bb63-d4a8d5917416",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "ef238d95-0bdf-402a-946b-f2bd67a91c3e": {
+                "id": "ef238d95-0bdf-402a-946b-f2bd67a91c3e",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -500,
+                  "y": -585,
+                  "width": 200,
+                  "height": 956
+                },
+                "path": [
+                  {
+                    "x": 200,
+                    "y": 935
+                  },
+                  {
+                    "x": 100,
+                    "y": 935
+                  },
+                  {
+                    "x": 100,
+                    "y": 10
+                  },
+                  {
+                    "x": 0,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "8d1c4c19-d350-4b98-a5e9-36857d40e65d",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "f780eb40-e9c6-4da3-9d92-f57075478fe4": {
+                "id": "f780eb40-e9c6-4da3-9d92-f57075478fe4",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -500,
+                  "y": -585,
+                  "width": 500,
+                  "height": 956
+                },
+                "path": [
+                  {
+                    "x": 500,
+                    "y": 935
+                  },
+                  {
+                    "x": 250,
+                    "y": 935
+                  },
+                  {
+                    "x": 250,
+                    "y": 10
+                  },
+                  {
+                    "x": 0,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "be84fbcf-c06e-4d1c-8af9-3c89df6ae12b",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "c42edf2e-5a6d-4eec-91b0-6063a864dc70": {
+                "id": "c42edf2e-5a6d-4eec-91b0-6063a864dc70",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -640,
+                  "y": -585,
+                  "width": 210,
+                  "height": 1156
+                },
+                "path": [
+                  {
+                    "x": 40,
+                    "y": 1135
+                  },
+                  {
+                    "x": 0,
+                    "y": 1135
+                  },
+                  {
+                    "x": 0,
+                    "y": 1045
+                  },
+                  {
+                    "x": 210,
+                    "y": 1045
+                  },
+                  {
+                    "x": 210,
+                    "y": 10
+                  },
+                  {
+                    "x": 140,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "b488cbff-0d72-45bf-9abe-6ad46290db28",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "5a332fa9-6b3a-4b43-b65a-053d650fa4df": {
+                "id": "5a332fa9-6b3a-4b43-b65a-053d650fa4df",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -400,
+                  "y": -440,
+                  "width": 100,
+                  "height": 1011
+                },
+                "path": [
+                  {
+                    "x": 100,
+                    "y": 990
+                  },
+                  {
+                    "x": 50,
+                    "y": 990
+                  },
+                  {
+                    "x": 50,
+                    "y": 10
+                  },
+                  {
+                    "x": 0,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "add67ac5-f9a4-4e2e-b361-68cc7002ee1f",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "f49b5a1f-98f2-4a65-95b4-746a451cbcb6",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "528e3aee-1cbb-422f-afed-611d3a6867f1": {
+                "id": "528e3aee-1cbb-422f-afed-611d3a6867f1",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -40,
+                  "y": -370,
+                  "width": 540,
+                  "height": 941
+                },
+                "path": [
+                  {
+                    "x": 40,
+                    "y": 920
+                  },
+                  {
+                    "x": 0,
+                    "y": 920
+                  },
+                  {
+                    "x": 0,
+                    "y": 830
+                  },
+                  {
+                    "x": 540,
+                    "y": 830
+                  },
+                  {
+                    "x": 540,
+                    "y": 10
+                  },
+                  {
+                    "x": 500,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "1498f334-ce77-49b5-96b3-6099563a32c6",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "2cfaa984-87be-47e8-8af5-e4f0f73fafe0",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "a565df4e-476a-4e84-8af9-48da90d9217c": {
+                "id": "a565df4e-476a-4e84-8af9-48da90d9217c",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -640,
+                  "y": -585,
+                  "width": 210,
+                  "height": 1356
+                },
+                "path": [
+                  {
+                    "x": 40,
+                    "y": 1335
+                  },
+                  {
+                    "x": 0,
+                    "y": 1335
+                  },
+                  {
+                    "x": 0,
+                    "y": 1245
+                  },
+                  {
+                    "x": 210,
+                    "y": 1245
+                  },
+                  {
+                    "x": 210,
+                    "y": 10
+                  },
+                  {
+                    "x": 140,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "0bb9ecc9-342e-463f-ac89-a5d7c57d5239",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "81601250-debd-4459-b87e-685fe02152b2": {
+                "id": "81601250-debd-4459-b87e-685fe02152b2",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -500,
+                  "y": -585,
+                  "width": 200,
+                  "height": 1356
+                },
+                "path": [
+                  {
+                    "x": 200,
+                    "y": 1335
+                  },
+                  {
+                    "x": 100,
+                    "y": 1335
+                  },
+                  {
+                    "x": 100,
+                    "y": 10
+                  },
+                  {
+                    "x": 0,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "ef62b31f-cada-4601-b99c-3801648a978e",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "cd369e05-f47b-4034-afcb-278cee910133": {
+                "id": "cd369e05-f47b-4034-afcb-278cee910133",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -500,
+                  "y": -585,
+                  "width": 500,
+                  "height": 1356
+                },
+                "path": [
+                  {
+                    "x": 500,
+                    "y": 1335
+                  },
+                  {
+                    "x": 250,
+                    "y": 1335
+                  },
+                  {
+                    "x": 250,
+                    "y": 10
+                  },
+                  {
+                    "x": 0,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "74f4e235-674b-41fe-b47a-f10a1430997b",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "914e529f-233b-4b2b-a529-b69c2ee9fd51": {
+                "id": "914e529f-233b-4b2b-a529-b69c2ee9fd51",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -640,
+                  "y": -90,
+                  "width": 540,
+                  "height": 1061
+                },
+                "path": [
+                  {
+                    "x": 40,
+                    "y": 1040
+                  },
+                  {
+                    "x": 0,
+                    "y": 1040
+                  },
+                  {
+                    "x": 0,
+                    "y": 950
+                  },
+                  {
+                    "x": 540,
+                    "y": 950
+                  },
+                  {
+                    "x": 540,
+                    "y": 10
+                  },
+                  {
+                    "x": 500,
+                    "y": 10
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "7309e235-84be-456f-a1be-f90cbcecd9a7",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "33539c08-2bae-4718-8251-39955649e005",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              }
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-12T00:46:34.426Z"
+        }
+      ]
+    },
+    "settings": {
+      "defaultDiagramType": "ClassDiagram",
+      "autoSave": true,
+      "collaborationEnabled": false,
+      "perspectives": {
+        "ClassDiagram": true,
+        "ObjectDiagram": true,
+        "StateMachineDiagram": true,
+        "AgentDiagram": true,
+        "UserDiagram": true,
+        "GUINoCodeDiagram": true,
+        "QuantumCircuitDiagram": true,
+        "NNDiagram": true,
+        "BPMN": true,
+        "ComponentDiagram": true,
+        "DeploymentDiagram": true,
+        "KnowledgeGraphDiagram": true
+      }
+    }
+  },
+  "exportedAt": "2026-12-12T00:48:13.458Z",
+  "version": "2.0.0",
+  "besserVersion": "8.11.0",
+  "editorVersion": "8.11.0"
+}

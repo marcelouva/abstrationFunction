@@ -1,0 +1,17 @@
+# constructores 
+Booking.<init>\(int,java.time.LocalDate,java.time.LocalDate,BookingStatus,StayStatus,float\)
+Employee.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)
+Guest.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)
+Person.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)
+Room.<init>\(int,int,java.lang.String,float\)
+java.time.LocalDate.of\(int,int,int\)
+# links (generate_invoice crea el Invoice con el enlace en ambos sentidos)
+Booking.addRoom\(Room\)
+Booking.addGuest\(Guest\)
+Booking.setBooking_contact\(Person\)
+Booking.setManaged_by\(Employee\)
+Booking.generate_invoice\(\)
+BookingStatus:pending_payment
+BookingStatus:confirmed
+StayStatus:not_arrived
+StayStatus:checked_in

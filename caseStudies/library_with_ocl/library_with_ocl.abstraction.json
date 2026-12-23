@@ -1,0 +1,124 @@
+{
+  "format": "besser-abstraction/2.0",
+  "model": "Library_with_OCL",
+  "enumerations": {
+    "Genre": [
+      "Adventure",
+      "Cookbooks",
+      "Fantasy",
+      "History",
+      "Horror",
+      "Philosophy",
+      "Poetry",
+      "Romance",
+      "Technology",
+      "Thriller"
+    ]
+  },
+  "classes": {
+    "Author": {
+      "abstract": false,
+      "extends": [],
+      "attributes": {
+        "birth": {
+          "type": "date",
+          "getter": "getBirth"
+        },
+        "name": {
+          "type": "str",
+          "getter": "getName"
+        }
+      },
+      "associations": {
+        "books": {
+          "type": "Book",
+          "multiplicity": "0..*",
+          "getter": "getBooks",
+          "opposite": "authors",
+          "association": "books_1",
+          "inherited_from": null
+        }
+      }
+    },
+    "Book": {
+      "abstract": false,
+      "extends": [],
+      "attributes": {
+        "genre": {
+          "type": "Genre",
+          "getter": "getGenre"
+        },
+        "pages": {
+          "type": "int",
+          "getter": "getPages"
+        },
+        "price": {
+          "type": "float",
+          "getter": "getPrice"
+        },
+        "release": {
+          "type": "date",
+          "getter": "getRelease"
+        },
+        "stock": {
+          "type": "int",
+          "getter": "getStock"
+        },
+        "title": {
+          "type": "str",
+          "getter": "getTitle"
+        }
+      },
+      "associations": {
+        "authors": {
+          "type": "Author",
+          "multiplicity": "1..*",
+          "getter": "getAuthors",
+          "opposite": "books",
+          "association": "books_1",
+          "inherited_from": null
+        },
+        "library": {
+          "type": "Library",
+          "multiplicity": "1..*",
+          "getter": "getLibrary",
+          "opposite": "books",
+          "association": "books",
+          "inherited_from": null
+        }
+      }
+    },
+    "Library": {
+      "abstract": false,
+      "extends": [],
+      "attributes": {
+        "address": {
+          "type": "str",
+          "getter": "getAddress"
+        },
+        "name": {
+          "type": "str",
+          "getter": "getName"
+        },
+        "telephone": {
+          "type": "str",
+          "getter": "getTelephone"
+        },
+        "web_page": {
+          "type": "str",
+          "getter": "getWeb_page"
+        }
+      },
+      "associations": {
+        "books": {
+          "type": "Book",
+          "multiplicity": "0..*",
+          "getter": "getBooks",
+          "opposite": "library",
+          "association": "books",
+          "inherited_from": null
+        }
+      }
+    }
+  }
+}

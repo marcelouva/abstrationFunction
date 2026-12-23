@@ -1,0 +1,155 @@
+{
+  "format": "besser-abstraction/2.0",
+  "model": "Class_Diagram",
+  "enumerations": {},
+  "classes": {
+    "Adam": {
+      "abstract": false,
+      "extends": [
+        "Man"
+      ],
+      "attributes": {
+        "id": {
+          "type": "int",
+          "getter": "getId"
+        }
+      },
+      "associations": {
+        "parents": {
+          "type": "Person",
+          "multiplicity": "0..*",
+          "getter": "getParents",
+          "opposite": "children",
+          "association": "is_child_of",
+          "inherited_from": "Person"
+        },
+        "spouse": {
+          "type": "Person",
+          "multiplicity": "0..1",
+          "getter": "getSpouse",
+          "opposite": "spouse_of",
+          "association": "is_coupled_with",
+          "inherited_from": "Person"
+        }
+      }
+    },
+    "Eve": {
+      "abstract": false,
+      "extends": [
+        "Woman"
+      ],
+      "attributes": {
+        "id": {
+          "type": "int",
+          "getter": "getId"
+        }
+      },
+      "associations": {
+        "parents": {
+          "type": "Person",
+          "multiplicity": "0..*",
+          "getter": "getParents",
+          "opposite": "children",
+          "association": "is_child_of",
+          "inherited_from": "Person"
+        },
+        "spouse": {
+          "type": "Person",
+          "multiplicity": "0..1",
+          "getter": "getSpouse",
+          "opposite": "spouse_of",
+          "association": "is_coupled_with",
+          "inherited_from": "Person"
+        }
+      }
+    },
+    "Man": {
+      "abstract": false,
+      "extends": [
+        "Person"
+      ],
+      "attributes": {
+        "id": {
+          "type": "int",
+          "getter": "getId"
+        }
+      },
+      "associations": {
+        "parents": {
+          "type": "Person",
+          "multiplicity": "0..*",
+          "getter": "getParents",
+          "opposite": "children",
+          "association": "is_child_of",
+          "inherited_from": "Person"
+        },
+        "spouse": {
+          "type": "Person",
+          "multiplicity": "0..1",
+          "getter": "getSpouse",
+          "opposite": "spouse_of",
+          "association": "is_coupled_with",
+          "inherited_from": "Person"
+        }
+      }
+    },
+    "Person": {
+      "abstract": true,
+      "extends": [],
+      "attributes": {
+        "id": {
+          "type": "int",
+          "getter": "getId"
+        }
+      },
+      "associations": {
+        "parents": {
+          "type": "Person",
+          "multiplicity": "0..*",
+          "getter": "getParents",
+          "opposite": "children",
+          "association": "is_child_of",
+          "inherited_from": null
+        },
+        "spouse": {
+          "type": "Person",
+          "multiplicity": "0..1",
+          "getter": "getSpouse",
+          "opposite": "spouse_of",
+          "association": "is_coupled_with",
+          "inherited_from": null
+        }
+      }
+    },
+    "Woman": {
+      "abstract": false,
+      "extends": [
+        "Person"
+      ],
+      "attributes": {
+        "id": {
+          "type": "int",
+          "getter": "getId"
+        }
+      },
+      "associations": {
+        "parents": {
+          "type": "Person",
+          "multiplicity": "0..*",
+          "getter": "getParents",
+          "opposite": "children",
+          "association": "is_child_of",
+          "inherited_from": "Person"
+        },
+        "spouse": {
+          "type": "Person",
+          "multiplicity": "0..1",
+          "getter": "getSpouse",
+          "opposite": "spouse_of",
+          "association": "is_coupled_with",
+          "inherited_from": "Person"
+        }
+      }
+    }
+  }
+}
