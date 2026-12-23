@@ -38,3 +38,84 @@ python -m pytest test/python/abstraction/test_genealogyId.py -v
 Sin pytest:
 
 python -m unittest discover -s test/python/abstraction -v
+
+
+3. Generar la abstracción con un LLM (modelo + código Java)
+-----------------------------------------------------------
+Plantilla del prompt (en inglés): prompts/abstraction_prompt.md
+
+Tiene dos marcadores que hay que reemplazar:
+
+  {{BUML_MODEL}}   contenido del modelo: .py B-UML o .json del editor web (v3 o v4)
+  {{JAVA_FILES}}   los archivos Java, cada uno envuelto así:
+                     <java_file path="Person.java">
+                     ...código...
+                     </java_file>
+
+Paso 1. Elegir el modelo y la carpeta con los .java (ejemplo: genealogyId):
+
+export MODELO=test/python/abstraction/models/genealogyId.json
+export JAVA_DIR=/Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/src
+
+Paso 2. Armar el prompt completo en prompt_completo.txt:
+
+python - <<'FIN'
+import os, pathlib
+java = "\n".join(f'<java_file path="{f.name}">\n{f.read_text(encoding="utf-8").rstrip()}\n</java_file>'
+                 for f in sorted(pathlib.Path(os.environ["JAVA_DIR"]).glob("*.java")))
+modelo = pathlib.Path(os.environ["MODELO"]).read_text(encoding="utf-8").rstrip()
+texto = pathlib.Path("prompts/abstraction_prompt.md").read_text(encoding="utf-8")
+texto = texto.replace("{{JAVA_FILES}}", java).replace("{{BUML_MODEL}}", modelo)
+pathlib.Path("prompt_completo.txt").write_text(texto, encoding="utf-8")
+FIN
+
+Paso 3. Enviarlo al LLM. Con Claude Code, sin herramientas:
+
+claude -p --tools "" --setting-sources "" --no-session-persistence --system-prompt "You are a precise software engineering assistant." --model claude-opus-5-6 < prompt_completo.txt > llm.abstraction.json
+
+Con otro LLM: enviar el contenido de prompt_completo.txt y guardar la respuesta, que es solo el JSON.
+
+Paso 4. Revisar el resultado:
+
+python -m json.tool llm.abstraction.json > /dev/null && echo "JSON válido"
+PYTHONPATH=src/python python -m abstraction $MODELO -f - | diff - llm.abstraction.json && echo "igual al módulo"
+
+Las diferencias con el módulo deben estar solo en los "getter", donde el código Java no sigue la
+convención get<Nombre>. Cualquier otra diferencia es un error del LLM. Además, hay que comprobar que
+cada getter exista en el código Java.
+
+
+4. Conclusiones sobre el prompt (22/12/2026)
+--------------------------------------------
+Cómo reparte el trabajo:
+
+- El modelo decide todo menos los getters: clases, atributos, roles, multiplicidades, herencia y orden,
+  con las mismas reglas que el módulo.
+- El código Java decide cada getter. El LLM lee el cuerpo de los métodos, no solo el nombre: reconoce
+  isPaid() o getSurname(), y descarta un getGuests() que devuelve solo la cantidad.
+- Diferencia con el módulo: el módulo supone siempre get<Nombre> y no mira el código Java.
+
+Pruebas: una llamada por caso con Claude Opus 5.6, sin herramientas ni acceso al proyecto. Las cinco
+salidas fueron idénticas a lo esperado, incluido el formato:
+
+  genealogyId.json        Java original
+  library_with_ocl.json   Java original
+  booking.json            Java con 5 getters renombrados, engañosos o no públicos
+  genericModel.json       Java generado por BESSER, con 3 getters cambiados
+  genericModel.py         el mismo Java que el anterior
+
+Lo esperado es la salida del módulo, con los getters cambiados corregidos a mano.
+
+Límites:
+
+- No se probaron otros LLM.
+- Una ejecución por caso no garantiza que siempre salga igual: validar cada resultado (paso 4).
+
+Pendiente de decidir:
+
+- Qué poner en "getter" cuando Java no tiene ninguno válido. Hoy el prompt pide null, para que el LLM no
+  invente un método. El módulo nunca produce null y serdump no lo trata como caso especial (por lo que
+  se ve en su código, informaría que el getter no existe). La alternativa es el nombre convencional
+  get<Nombre>: habría que cambiar esa regla y el ejemplo del prompt.
+- Integrarlo como opción de python -m abstraction: recibir la carpeta Java, armar el prompt, llamar al
+  LLM y validar el resultado. No está implementado.
