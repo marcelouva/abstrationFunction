@@ -2,7 +2,7 @@
 """Genera la función de abstracción (.json) de un diagrama de clases B-UML.
 
 Para cada clase del modelo, qué getter Java lee cada atributo y cada rol navegable. El formato está
-documentado en abstraction/function.py.
+documentado en abstraction/abstraction_function.py.
 
 Uso:
     PYTHONPATH=src/python python -m abstraction MODELO [-f ARCHIVO]
@@ -25,7 +25,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        from abstraction.function import AbstractionError, abstraction, default_output, load_model, to_json
+        from abstraction.abstraction_function import AbstractionError, abstraction, default_output, load_model, to_json
     except ImportError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
