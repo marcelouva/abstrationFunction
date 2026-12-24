@@ -24,9 +24,10 @@ PERSON_ATTRIBUTES = {"check_in": {"type": "str", "getter": "getCheck_in"},
                      "name": {"type": "str", "getter": "getName"}}
 
 EXPECTED = {
-    "enumerations": {"Status": ["closed", "open"]},
+    "enumerations": {"Status": {"implemented_by": "Status.java", "literals": ["closed", "open"]}},
     "classes": {
         "Booking": {
+            "implemented_by": "Booking.java",
             "abstract": False,
             "extends": [],
             "attributes": {"status": {"type": "Status", "getter": "getStatus"}},
@@ -36,6 +37,7 @@ EXPECTED = {
             },
         },
         "Man": {
+            "implemented_by": "Man.java",
             "abstract": False,
             "extends": ["Person"],
             "attributes": {"age": {"type": "int", "getter": "getAge"}, **PERSON_ATTRIBUTES},
@@ -47,6 +49,7 @@ EXPECTED = {
             },
         },
         "Person": {
+            "implemented_by": "Person.java",
             "abstract": True,
             "extends": [],
             "attributes": PERSON_ATTRIBUTES,
@@ -57,7 +60,7 @@ EXPECTED = {
                 "spouse": role("Person", "0..1", "getSpouse", "spouse_of", "is_coupled_with"),
             },
         },
-        "Room": {"abstract": False, "extends": [], "attributes": {}, "associations": {}},
+        "Room": {"implemented_by": "Room.java", "abstract": False, "extends": [], "attributes": {}, "associations": {}},
     },
 }
 

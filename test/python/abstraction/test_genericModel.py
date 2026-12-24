@@ -36,7 +36,12 @@ def test_top_level_keys(get):
 
 
 def test_enumerations(get):
-    assert get("enumerations") == {"Status": ["ACTIVE", "ARCHIVED", "INACTIVE"]}
+    assert get("enumerations") == {
+        "Status": {
+            "implemented_by": "Status.java",
+            "literals": ["ACTIVE", "ARCHIVED", "INACTIVE"],
+        },
+    }
 
 
 def test_classes(get):

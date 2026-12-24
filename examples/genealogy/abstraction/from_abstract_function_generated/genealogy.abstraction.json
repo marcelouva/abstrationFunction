@@ -1,0 +1,133 @@
+{
+  "enumerations": {},
+  "classes": {
+    "Adam": {
+      "implemented_by": "Adam.java",
+      "abstract": false,
+      "extends": [
+        "Man"
+      ],
+      "attributes": {},
+      "associations": {
+        "parents": {
+          "type": "Person",
+          "multiplicity": "0..*",
+          "getter": "getParents",
+          "opposite": "children",
+          "association": "is_child_of",
+          "inherited_from": "Person"
+        },
+        "spouse": {
+          "type": "Person",
+          "multiplicity": "0..1",
+          "getter": "getSpouse",
+          "opposite": "spouse_of",
+          "association": "is_coupled_with",
+          "inherited_from": "Person"
+        }
+      }
+    },
+    "Eve": {
+      "implemented_by": "Eve.java",
+      "abstract": false,
+      "extends": [
+        "Woman"
+      ],
+      "attributes": {},
+      "associations": {
+        "parents": {
+          "type": "Person",
+          "multiplicity": "0..*",
+          "getter": "getParents",
+          "opposite": "children",
+          "association": "is_child_of",
+          "inherited_from": "Person"
+        },
+        "spouse": {
+          "type": "Person",
+          "multiplicity": "0..1",
+          "getter": "getSpouse",
+          "opposite": "spouse_of",
+          "association": "is_coupled_with",
+          "inherited_from": "Person"
+        }
+      }
+    },
+    "Man": {
+      "implemented_by": "Man.java",
+      "abstract": false,
+      "extends": [
+        "Person"
+      ],
+      "attributes": {},
+      "associations": {
+        "parents": {
+          "type": "Person",
+          "multiplicity": "0..*",
+          "getter": "getParents",
+          "opposite": "children",
+          "association": "is_child_of",
+          "inherited_from": "Person"
+        },
+        "spouse": {
+          "type": "Person",
+          "multiplicity": "0..1",
+          "getter": "getSpouse",
+          "opposite": "spouse_of",
+          "association": "is_coupled_with",
+          "inherited_from": "Person"
+        }
+      }
+    },
+    "Person": {
+      "implemented_by": "Person.java",
+      "abstract": true,
+      "extends": [],
+      "attributes": {},
+      "associations": {
+        "parents": {
+          "type": "Person",
+          "multiplicity": "0..*",
+          "getter": "getParents",
+          "opposite": "children",
+          "association": "is_child_of",
+          "inherited_from": null
+        },
+        "spouse": {
+          "type": "Person",
+          "multiplicity": "0..1",
+          "getter": "getSpouse",
+          "opposite": "spouse_of",
+          "association": "is_coupled_with",
+          "inherited_from": null
+        }
+      }
+    },
+    "Woman": {
+      "implemented_by": "Woman.java",
+      "abstract": false,
+      "extends": [
+        "Person"
+      ],
+      "attributes": {},
+      "associations": {
+        "parents": {
+          "type": "Person",
+          "multiplicity": "0..*",
+          "getter": "getParents",
+          "opposite": "children",
+          "association": "is_child_of",
+          "inherited_from": "Person"
+        },
+        "spouse": {
+          "type": "Person",
+          "multiplicity": "0..1",
+          "getter": "getSpouse",
+          "opposite": "spouse_of",
+          "association": "is_coupled_with",
+          "inherited_from": "Person"
+        }
+      }
+    }
+  }
+}

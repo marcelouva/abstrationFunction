@@ -1,0 +1,128 @@
+{
+  "enumerations": {
+    "Genre": {
+      "implemented_by": "Genre.java",
+      "literals": [
+        "Adventure",
+        "Cookbooks",
+        "Fantasy",
+        "History",
+        "Horror",
+        "Philosophy",
+        "Poetry",
+        "Romance",
+        "Technology",
+        "Thriller"
+      ]
+    }
+  },
+  "classes": {
+    "Author": {
+      "implemented_by": "Author.java",
+      "abstract": false,
+      "extends": [],
+      "attributes": {
+        "birth": {
+          "type": "date",
+          "getter": "getBirth"
+        },
+        "name": {
+          "type": "str",
+          "getter": "getName"
+        }
+      },
+      "associations": {
+        "books": {
+          "type": "Book",
+          "multiplicity": "0..*",
+          "getter": "getBooks",
+          "opposite": "authors",
+          "association": "books_1",
+          "inherited_from": null
+        }
+      }
+    },
+    "Book": {
+      "implemented_by": "Book.java",
+      "abstract": false,
+      "extends": [],
+      "attributes": {
+        "genre": {
+          "type": "Genre",
+          "getter": "getGenre"
+        },
+        "pages": {
+          "type": "int",
+          "getter": "getPages"
+        },
+        "price": {
+          "type": "float",
+          "getter": "getPrice"
+        },
+        "release": {
+          "type": "date",
+          "getter": "getRelease"
+        },
+        "stock": {
+          "type": "int",
+          "getter": "getStock"
+        },
+        "title": {
+          "type": "str",
+          "getter": "getTitle"
+        }
+      },
+      "associations": {
+        "authors": {
+          "type": "Author",
+          "multiplicity": "1..*",
+          "getter": "getAuthors",
+          "opposite": "books",
+          "association": "books_1",
+          "inherited_from": null
+        },
+        "library": {
+          "type": "Library",
+          "multiplicity": "1..*",
+          "getter": "getLibrary",
+          "opposite": "books",
+          "association": "books",
+          "inherited_from": null
+        }
+      }
+    },
+    "Library": {
+      "implemented_by": "Library.java",
+      "abstract": false,
+      "extends": [],
+      "attributes": {
+        "address": {
+          "type": "str",
+          "getter": "getAddress"
+        },
+        "name": {
+          "type": "str",
+          "getter": "getName"
+        },
+        "telephone": {
+          "type": "str",
+          "getter": "getTelephone"
+        },
+        "web_page": {
+          "type": "str",
+          "getter": "getWeb_page"
+        }
+      },
+      "associations": {
+        "books": {
+          "type": "Book",
+          "multiplicity": "0..*",
+          "getter": "getBooks",
+          "opposite": "library",
+          "association": "books",
+          "inherited_from": null
+        }
+      }
+    }
+  }
+}

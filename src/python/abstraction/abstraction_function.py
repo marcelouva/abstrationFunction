@@ -8,9 +8,15 @@ Formato. Todas las claves aparecen siempre, y los diccionarios
 están ordenados por nombre:
 
     {
-      "enumerations": {"<Enumeración>": ["<literal>", ...]},          literales ordenados
+      "enumerations": {
+        "<Enumeración>": {
+          "implemented_by": "<Enumeración>.java",                      archivo Java que la implementa
+          "literals": ["<literal>", ...]                               ordenados
+        }
+      },
       "classes": {
         "<Clase>": {
+          "implemented_by": "<Clase>.java",                            archivo Java que la implementa
           "abstract": false,
           "extends": ["<Padre>", ...],                                 padres directos, ordenados
           "attributes": {                                              propios y heredados
@@ -31,7 +37,9 @@ están ordenados por nombre:
     }
 
 Los getters siguen la plantilla Java de BESSER (java_template.py.j2): "get" + nombre con la primera
-letra en mayúscula. Solo aparecen los roles que esa plantilla convierte en campo (realized_java_ends).
+letra en mayúscula. "implemented_by" supone, como esa plantilla, un archivo .java por cada clase y
+enumeración, con su mismo nombre; no se comprueba que exista. Solo aparecen los roles que esa plantilla
+convierte en campo (realized_java_ends).
 
 Necesita el paquete besser. Se busca en BESSER_HOME o instalado.
 """
@@ -84,6 +92,11 @@ def load_model(path: str) -> DomainModel:
 def getter_name(name: str) -> str:
     """Como la plantilla: 'get' ~ name[0]|upper ~ name[1:] (no str.capitalize, que pasa el resto a minúsculas)."""
     return "get" + name[:1].upper() + name[1:]
+
+
+def java_file_name(name: str) -> str:
+    """Archivo Java que implementa una clase o una enumeración."""
+    return f"{name}.java"
 
 
 def realized_java_ends(model: DomainModel) -> dict:
@@ -161,6 +174,7 @@ def class_abstraction(cls, owned: dict) -> dict:
                 "inherited_from": inherited_from,
             })
     return {
+        "implemented_by": java_file_name(cls.name),
         "abstract": cls.is_abstract,
         "extends": sorted(p.name for p in cls.parents()),
         "attributes": dict(sorted(attributes.items())),
@@ -168,11 +182,19 @@ def class_abstraction(cls, owned: dict) -> dict:
     }
 
 
+def enumeration_abstraction(enumeration) -> dict:
+    """Entrada de una enumeración: el archivo Java que la implementa y sus literales."""
+    return {
+        "implemented_by": java_file_name(enumeration.name),
+        "literals": sorted(literal.name for literal in enumeration.literals),
+    }
+
+
 def abstraction(model: DomainModel) -> dict:
     """Función de abstracción del modelo, como dict (formato en el docstring del módulo)."""
     owned = owned_ends(model)
     return {
-        "enumerations": {e.name: sorted(lit.name for lit in e.literals)
+        "enumerations": {e.name: enumeration_abstraction(e)
                          for e in sorted(model.get_enumerations(), key=lambda e: e.name)},
         "classes": {cls.name: class_abstraction(cls, owned)
                     for cls in sorted(model.get_classes(), key=lambda c: c.name)},

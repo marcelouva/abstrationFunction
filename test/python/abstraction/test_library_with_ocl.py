@@ -44,8 +44,11 @@ def test_no_class_is_abstract_or_extends(get, name):
 
 def test_enumerations(get):
     assert get("enumerations") == {
-        "Genre": ["Adventure", "Cookbooks", "Fantasy", "History", "Horror",
-                  "Philosophy", "Poetry", "Romance", "Technology", "Thriller"],
+        "Genre": {
+            "implemented_by": "Genre.java",
+            "literals": ["Adventure", "Cookbooks", "Fantasy", "History", "Horror",
+                         "Philosophy", "Poetry", "Romance", "Technology", "Thriller"],
+        },
     }
 
 

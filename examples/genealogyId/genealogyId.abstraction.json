@@ -2,6 +2,7 @@
   "enumerations": {},
   "classes": {
     "Adam": {
+      "implemented_by": "Adam.java",
       "abstract": false,
       "extends": [
         "Man"
@@ -32,6 +33,7 @@
       }
     },
     "Eve": {
+      "implemented_by": "Eve.java",
       "abstract": false,
       "extends": [
         "Woman"
@@ -62,6 +64,7 @@
       }
     },
     "Man": {
+      "implemented_by": "Man.java",
       "abstract": false,
       "extends": [
         "Person"
@@ -92,6 +95,7 @@
       }
     },
     "Person": {
+      "implemented_by": "Person.java",
       "abstract": true,
       "extends": [],
       "attributes": {
@@ -120,6 +124,7 @@
       }
     },
     "Woman": {
+      "implemented_by": "Woman.java",
       "abstract": false,
       "extends": [
         "Person"
