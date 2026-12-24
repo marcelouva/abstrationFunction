@@ -24,8 +24,6 @@ PERSON_ATTRIBUTES = {"check_in": {"type": "str", "getter": "getCheck_in"},
                      "name": {"type": "str", "getter": "getName"}}
 
 EXPECTED = {
-    "format": "besser-abstraction/2.0",
-    "model": "Sample",
     "enumerations": {"Status": ["closed", "open"]},
     "classes": {
         "Booking": {
@@ -115,9 +113,8 @@ def test_stdout(capsys):
 
 @pytest.mark.parametrize("file_name, content, message", [
     ("empty.py", "", "no define ningún DomainModel"),
-    ("model.txt", "", "no es un modelo BESSER"),
-    ("empty.json", '{"project": {"diagrams": {}}}', "no tiene diagramas de clases"),
-    ("empty.json", "{}", "no es un proyecto ni un diagrama de clases"),
+    ("model.txt", "", "debe ser un archivo .py"),
+    ("model.json", "{}", "debe ser un archivo .py"),
 ])
 def test_invalid_model_is_an_error(tmp_path, capsys, file_name, content, message):
     path = tmp_path / file_name

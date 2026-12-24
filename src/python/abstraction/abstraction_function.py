@@ -4,12 +4,10 @@ Para cada clase del modelo define qué getter del código Java hay que llamar pa
 (por ejemplo, uno deserializado de un .ser de BEAPI) y reconstruirlo como objeto del modelo.
 El resultado es un dict listo para json.dumps.
 
-Formato (FORMAT = "besser-abstraction/2.0"). Todas las claves aparecen siempre, y los diccionarios
+Formato. Todas las claves aparecen siempre, y los diccionarios
 están ordenados por nombre:
 
     {
-      "format": "besser-abstraction/2.0",
-      "model": "<nombre del modelo>",
       "enumerations": {"<Enumeración>": ["<literal>", ...]},          literales ordenados
       "classes": {
         "<Clase>": {
@@ -42,8 +40,6 @@ import os
 import runpy
 import sys
 
-FORMAT = "besser-abstraction/2.0"
-
 
 class AbstractionError(Exception):
     """Modelo que no se puede leer: el CLI la muestra como 'error: ...'."""
@@ -72,60 +68,16 @@ from besser.BUML.metamodel.structural import (  # noqa: E402, F401
     BinaryAssociation, DomainModel, UNLIMITED_MAX_MULTIPLICITY,
 )
 
-from abstraction.editor_v4 import for_besser  # noqa: E402
-
 
 # ---------------------------------------------------------------- carga del modelo
 def load_model(path: str) -> DomainModel:
-    """DomainModel de un .py B-UML o de un .json del editor web de BESSER (proyecto o diagrama de clases)."""
-    if path.endswith(".py"):
-        return _load_python(path)
-    if path.endswith(".json"):
-        return _load_editor_json(path)
-    raise AbstractionError(f"{path} no es un modelo BESSER: debe ser .py (B-UML) o .json (editor web)")
-
-
-def _load_python(path: str) -> DomainModel:
-    """El DomainModel que define el archivo (el primero, si define varios)."""
+    """El DomainModel que define un archivo .py B-UML (el primero, si define varios)."""
+    if not path.endswith(".py"):
+        raise AbstractionError(f"{path} no es un modelo B-UML: debe ser un archivo .py")
     found = [v for v in runpy.run_path(path).values() if isinstance(v, DomainModel)]
     if not found:
         raise AbstractionError(f"{path} no define ningún DomainModel")
     return found[0]
-
-
-def _load_editor_json(path: str) -> DomainModel:
-    """El diagrama de clases del archivo, con el conversor JSON -> B-UML de BESSER."""
-    try:
-        from besser.utilities.web_modeling_editor.backend.services.converters.json_to_buml.class_diagram_processor \
-            import process_class_diagram
-    except ModuleNotFoundError as e:
-        raise AbstractionError(f"falta el módulo '{e.name}', una dependencia de BESSER: use el python del entorno "
-                               f"virtual de BESSER o instale sus dependencias "
-                               f"(pip install -r <BESSER>/requirements.txt)") from e
-    with open(path, encoding="utf-8") as f:
-        try:
-            data = json.load(f)
-        except ValueError as e:
-            raise AbstractionError(f"{path} no es un JSON válido: {e}") from e
-    diagram = class_diagram_json(data)
-    if not isinstance(diagram, dict) or "model" not in diagram:
-        raise AbstractionError(f"{path} no es un proyecto ni un diagrama de clases del editor web")
-    return process_class_diagram(for_besser(diagram))
-
-
-def class_diagram_json(data: dict) -> dict:
-    """Si es un proyecto del editor, su diagrama de clases activo (currentDiagramIndices); si no, el
-    propio diagrama."""
-    if not isinstance(data, dict) or "project" not in data:
-        return data
-    project = data["project"]
-    diagrams = project.get("diagrams", {}).get("ClassDiagram")
-    if not diagrams:
-        raise AbstractionError("el proyecto no tiene diagramas de clases")
-    if isinstance(diagrams, list):
-        index = (project.get("currentDiagramIndices") or {}).get("ClassDiagram", 0)
-        diagrams = diagrams[index if 0 <= index < len(diagrams) else 0]
-    return diagrams
 
 
 # ------------------------------------------------- nombres Java (java_template.py.j2)
@@ -217,11 +169,9 @@ def class_abstraction(cls, owned: dict) -> dict:
 
 
 def abstraction(model: DomainModel) -> dict:
-    """Función de abstracción del modelo, como dict con el formato FORMAT (ver el docstring del módulo)."""
+    """Función de abstracción del modelo, como dict (formato en el docstring del módulo)."""
     owned = owned_ends(model)
     return {
-        "format": FORMAT,
-        "model": model.name,
         "enumerations": {e.name: sorted(lit.name for lit in e.literals)
                          for e in sorted(model.get_enumerations(), key=lambda e: e.name)},
         "classes": {cls.name: class_abstraction(cls, owned)

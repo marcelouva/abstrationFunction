@@ -10,7 +10,7 @@ source $BESSER_HOME/venv/bin/activate
 
 1. Ejecutar la abstracción
 --------------------------
-Forma general (MODELO: .py B-UML o .json del editor web de BESSER):
+Forma general (MODELO: archivo .py B-UML):
 
 PYTHONPATH=src/python python -m abstraction MODELO [-f ARCHIVO]
 
@@ -20,24 +20,41 @@ PYTHONPATH=src/python python -m abstraction MODELO [-f ARCHIVO]
 
 Ejemplos:
 
-PYTHONPATH=src/python python -m abstraction test/python/abstraction/models/genealogyId.json
-PYTHONPATH=src/python python -m abstraction test/python/abstraction/models/library_with_ocl.json -f library.json
+PYTHONPATH=src/python python -m abstraction test/python/abstraction/models/genealogyId.py
+PYTHONPATH=src/python python -m abstraction test/python/abstraction/models/library_with_ocl.py -f library.json
 PYTHONPATH=src/python python -m abstraction test/python/abstraction/models/team_player.py -f -
 
 
 2. Correr los tests
 -------------------
-Todos:
 
-python -m pytest test
+Todos los tests:
 
-Un solo archivo, con el detalle de cada test:
+python -m pytest test/python/abstraction -v
 
-python -m pytest test/python/abstraction/test_genealogyId.py -v
+Tests de uno a uno (archivos individuales) con detalle:
 
-Sin pytest:
+a) test_function.py (modelo sample.py: formato y línea de comandos):
+   python -m pytest test/python/abstraction/test_function.py -v
 
-python -m unittest discover -s test/python/abstraction -v
+b) test_genealogyId.py (modelo genealogyId.py):
+   python -m pytest test/python/abstraction/test_genealogyId.py -v
+
+c) test_genericModel.py (modelo genericModel.py):
+   python -m pytest test/python/abstraction/test_genericModel.py -v
+
+d) test_library_with_ocl.py (modelo library_with_ocl.py):
+   python -m pytest test/python/abstraction/test_library_with_ocl.py -v
+
+e) test_team_player.py (modelo team_player.py):
+   python -m pytest test/python/abstraction/test_team_player.py -v
+
+Los tests usan pytest y JMESPath (consultas sobre JSON: https://jmespath.org). Si faltan en el
+entorno virtual:
+
+pip install pytest jmespath
+
+Nota: Los tests se omiten si BESSER no está disponible (pytest.importorskip).
 
 
 3. Generar la abstracción con un LLM (modelo + código Java)
@@ -54,7 +71,7 @@ Tiene dos marcadores que hay que reemplazar:
 
 Paso 1. Elegir el modelo y la carpeta con los .java (ejemplo: genealogyId):
 
-export MODELO=test/python/abstraction/models/genealogyId.json
+export MODELO=test/python/abstraction/models/genealogyId.py
 export JAVA_DIR=/Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/src
 
 Paso 2. Armar el prompt completo en prompt_completo.txt:

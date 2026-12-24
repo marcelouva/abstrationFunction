@@ -17,8 +17,7 @@ import pytest
 
 function = pytest.importorskip("abstraction.abstraction_function", reason="BESSER no está instalado")
 
-MODEL = Path(__file__).parent / "models" / "genericModel.json"
-PYTHON_MODEL = Path(__file__).parent / "models" / "genericModel.py"     # el mismo modelo, en B-UML
+MODEL = Path(__file__).parent / "models" / "genericModel.py"
 ROLE_DATA = "[type, multiplicity, getter, opposite, association, inherited_from]"
 
 
@@ -32,14 +31,8 @@ def get():
 
 
 # ---------------------------------------------------------------- 2. claves y valores
-def test_format_and_model_name(get):
-    assert get("format") == "besser-abstraction/2.0"
-    assert get("model") == "GenericModel"
-
-
-def test_python_model_gives_the_same_abstraction(get):
-    """El mismo modelo escrito como .py B-UML produce exactamente el mismo resultado."""
-    assert function.abstraction(function.load_model(str(PYTHON_MODEL))) == get("@")     # @ es todo el JSON
+def test_top_level_keys(get):
+    assert get("keys(@)") == ["enumerations", "classes"]     # @ es todo el JSON
 
 
 def test_enumerations(get):

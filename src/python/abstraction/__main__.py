@@ -7,9 +7,8 @@ documentado en abstraction/abstraction_function.py.
 Uso:
     PYTHONPATH=src/python python -m abstraction MODELO [-f ARCHIVO]
 
-MODELO es un .py B-UML (define un DomainModel) o un .json del editor web (proyecto o diagrama de
-clases). Sin -f se escribe <modelo>.abstraction.json en el directorio actual; con -f - se escribe en
-la salida estándar.
+MODELO es un .py B-UML (define un DomainModel). Sin -f se escribe <modelo>.abstraction.json en el
+directorio actual; con -f - se escribe en la salida estándar.
 
 Necesita BESSER: el paquete instalado, o BESSER_HOME con la raíz del repositorio.
 """
@@ -19,7 +18,7 @@ import sys
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m abstraction", description=__doc__.split("\n")[1])
-    parser.add_argument("model", help="modelo B-UML .py o .json del editor web (proyecto o diagrama de clases)")
+    parser.add_argument("model", help="modelo B-UML (.py)")
     parser.add_argument("-f", "--file",
                         help="archivo de salida; '-' = salida estándar (por defecto <modelo>.abstraction.json)")
     args = parser.parse_args(argv)

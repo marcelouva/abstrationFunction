@@ -18,7 +18,7 @@ import pytest
 
 function = pytest.importorskip("abstraction.abstraction_function", reason="BESSER no está instalado")
 
-MODEL = Path(__file__).parent / "models" / "library_with_ocl.json"
+MODEL = Path(__file__).parent / "models" / "library_with_ocl.py"
 ROLE_DATA = "[type, multiplicity, getter, opposite, association, inherited_from]"
 
 

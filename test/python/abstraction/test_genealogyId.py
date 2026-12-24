@@ -17,7 +17,7 @@ import pytest
 
 function = pytest.importorskip("abstraction.abstraction_function", reason="BESSER no está instalado")
 
-MODEL = Path(__file__).parent / "models" / "genealogyId.json"
+MODEL = Path(__file__).parent / "models" / "genealogyId.py"
 
 
 # ---------------------------------------------------------------- 1. carga del modelo
@@ -36,7 +36,7 @@ def test_classes(get):
 
 def test_only_person_is_abstract(get):
     assert get("classes.Person.abstract") is True
-    for name in SUBCLASSES:
+    for name in ["Adam", "Eve", "Man", "Woman"]:
         assert get(f"classes.{name}.abstract") is False
 
 
