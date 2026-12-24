@@ -1,4 +1,4 @@
-# absFunction
+# Función de Abstracción
 
 Genera la **función de abstracción** de un diagrama de clases B-UML: un archivo JSON que indica, para
 cada clase del modelo, qué getter de Java lee cada atributo y cada rol navegable. Con ese archivo,
